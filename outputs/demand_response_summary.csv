@@ -1,0 +1,4 @@
+policy,facility_energy_mwh,electricity_cost_usd,cost_saving_vs_no_dr_usd,peak_facility_load_mw,peak_reduction_vs_no_dr_mw,deferred_it_energy_mwh,qos_penalty_proxy_pct,carbon_tonnes
+No demand response,2881.6,231682.0,0.0,153.7,0.0,0.0,0.0,1348.3
+Moderate flexibility,2689.5,212309.0,19373.0,138.3,15.4,157.5,3.0,1251.7
+High flexibility,2543.3,196088.0,35593.0,123.0,30.7,277.4,8.81,1176.2
