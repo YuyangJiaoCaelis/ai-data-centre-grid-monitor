@@ -2,66 +2,63 @@
 
 Yuyang Jiao | Industry research
 
-Information cutoff: **10 June 2026**. Method revised: **27 November 2026**.
+Information available by **10 June 2026**. Revised **27 November 2026**.
 
-## Research conclusion
+In this model, shifting data-centre workloads to cheaper hours creates value when the electricity saving covers the cost of waiting and operating the controls. In the synthetic case, moderate and high flexibility reduce the full-period electricity bill by **1.9% and 4.6%** while completing the same **2,362 IT MWh** of work. Once delay is assigned a value of $5 per IT MWh-hour, the moderate policy produces a small net loss and the high policy retains about $1,947 before control costs. The commercial opportunity therefore depends as much on the workload as on the electricity-price spread.
 
-**The value of shifting workloads depends on whether cheaper electricity outweighs the cost of waiting and control.** In this synthetic case, moderate and high flexibility reduce the full-period electricity bill by **$4,407 / $10,602 (1.9% / 4.6%)**, with all policies completing **2,362 IT MWh**. At an assumed delay cost of $5 per IT MWh-hour, the moderate policy already loses its economic advantage. The high policy retains about $1,947 before control cost.
+This matters to investment research because power constraints can encourage spending on flexibility without ensuring an attractive customer return. A useful analysis needs to establish what work can move, what it costs to move it, and who captures the resulting benefit. The simulation addresses the first two questions under explicit assumptions. It then identifies the customer and contract evidence needed to connect those economics to an equipment supplier's earnings.
 
-I use the model to identify the operating conditions under which workload flexibility has value. Applying the result to an investment case requires customer workload data, contract terms and evidence of how the benefit reaches a supplier's earnings. The companion [Vertiv research](https://github.com/YuyangJiaoCaelis/vertiv-industrial-technology-research) examines earnings, cash flow and valuation at company level.
+## Completing deferred work changes the comparison
 
-## 1. An equal-work comparison
+Deferring work reduces consumption during the initial operating period. The cost comparison also needs to include the electricity consumed when that work is completed. Otherwise, a policy can appear economical simply because part of its workload remains outstanding. I therefore follow a synthetic 24-hour stream of arrivals through a further six-hour completion period, with the same 160 MW IT capacity, PUE of 1.22 and six-hour deadline under every policy. Prices and grid targets in the completion period repeat the first six hours of the profile. [Simulation inputs](../data/demand_response_inputs.csv); [policy assumptions](model_config.json).
 
-The simulation uses a synthetic 24-hour stream of incoming IT work and a six-hour completion tail. Every policy faces the same assumed 160 MW IT capacity, fixed PUE of 1.22 and six-hour deadline. Electricity prices, carbon intensities and grid targets during the tail repeat the first six hours of the synthetic profile.
+The moderate and high policies defer a flexible portion of arriving work when prices or demand relative to the grid target are high. The queue is then processed when prices fall or deadlines approach. Due work receives priority within the IT-capacity limit, even if this takes facility demand above the soft grid target. That trade-off is central to the exercise: a policy must eventually accommodate the work it has delayed.
 
-Moderate and high policies can defer flexible work in response to price thresholds or pressure against a soft facility-grid target. Due work receives priority and may exceed the soft target; the hard IT-capacity limit still applies. The model records deferred, completed, expired, shed and terminal unfinished work separately. Costs include the energy used when work is eventually completed.
-
-| Measure | Baseline | Moderate | High |
+| Full 30-hour simulation | Baseline | Moderate | High |
 | --- | --- | --- | --- |
 | Completed IT work, MWh | 2,362 | 2,362 | 2,362 |
-| Full-period electricity bill, USD | 231,681.66 | 227,274.61 | 221,079.91 |
-| Electricity bill reduction, USD | 0.00 | 4,407.05 | 10,601.75 |
+| Electricity bill, USD | 231,681.66 | 227,274.61 | 221,079.91 |
+| Bill reduction, USD | 0.00 | 4,407.05 | 10,601.75 |
 | Peak facility demand, MW | 153.720 | 151.158 | 147.376 |
-| Deferred work, IT MWh | 0.00 | 174.33 | 328.90 |
 | Queue delay, IT MWh-hours | 0.00 | 920.58 | 1,730.89 |
 
-All default policies finish the same 2,362 IT MWh with no expired, shed or terminal unfinished work. At fixed PUE, they consume the same total facility energy. The bill falls because consumption moves to cheaper hours. Moderate/high peak-demand reductions are **2.562 / 6.344 MW**, including catch-up demand. All results cover the full 30-hour simulation.
+Source: [simulation results](demand_response_summary.csv). All three default policies complete the workload within the deadline.
 
-The [hourly trace](demand_response_trace.csv) records the queue, completed work and electricity bill. A shorter completion horizon or a capacity shortage leaves unfinished work, which is reported separately and can be assigned a cost. Price thresholds also change the schedule, so the value of greater flexibility depends on the load and price profile.
+Because the completed work and PUE are equal, total facility energy is also equal. The saving comes from moving consumption to cheaper hours. Including catch-up demand leaves peak reductions of **2.562 MW and 6.344 MW**. The [hourly trace](demand_response_trace.csv) shows where the work moves and how the eventual consumption affects the bill.
 
-## 2. From electricity savings to economic value
+This also explains why more flexibility can become less useful when operating conditions change. Capacity shortages leave less room to catch up; shorter deadlines may force the queue to be processed at an expensive hour. The model records expired, shed and unfinished work so those outcomes remain visible. The default results consequently describe one feasible schedule under the supplied load and price profile. Their value to a customer depends on whether a similar schedule is available in practice.
 
-The electricity-only comparison starts with zero delay and control costs. I then vary both to test the net benefit. Queue delay measures delayed IT energy multiplied by waiting time, in IT MWh-hours. The sensitivity assigns a constant value to each IT MWh-hour and adds a fixed control cost. These values are assumptions that a customer study would need to calibrate.
+## Delay costs determine how much of the saving survives
 
-Net benefit = electricity-bill reduction - delay cost - control cost - cost of unfinished work.
+The high-flexibility policy delivers a larger reduction in the electricity bill and also creates more waiting. Queue delay rises from 920.58 to 1,730.89 IT MWh-hours between the moderate and high cases. This measure combines the quantity of delayed work with the time it waits, allowing the economic sensitivity to distinguish a brief postponement from a longer queue. I apply an assumed cost per IT MWh-hour and a separate control cost to the electricity saving.
 
-The default cases have no unfinished work, so their sensitivity is driven by the first three terms:
+With zero control cost, the break-even delay value is approximately **$4.79 per IT MWh-hour for moderate flexibility and $6.13 for high flexibility**. These are calculated by dividing each policy's electricity saving by its queue delay. They express the customer question in a useful form: how much value can the workload lose while waiting before the energy benefit is exhausted? A fixed control fee reduces that allowance further.
 
-| Delay value, USD / IT MWh-hour | Control cost, USD | Moderate net benefit, USD | High net benefit, USD |
+| Assumed delay value, USD / IT MWh-hour | Control cost, USD | Moderate net benefit, USD | High net benefit, USD |
 | --- | --- | --- | --- |
 | 0 | 0 | 4,407.05 | 10,601.75 |
 | 5 | 0 | -195.85 | 1,947.32 |
 | 5 | 5,000 | -5,195.85 | -3,052.68 |
 | 10 | 0 | -4,798.75 | -6,707.10 |
 
-At $5 per IT MWh-hour of assumed delay cost, the moderate policy produces a small net loss before any control fee. The high policy retains about $1,947, which is fully absorbed by a $5,000 control cost. The economic decision therefore depends on the value of the delayed work as well as the electricity-price spread.
+Source: [cost sensitivity](customer_cost_sensitivity.csv). Costs apply to the full simulation. The default cases have no unfinished work.
 
-A customer-level assessment would replace the synthetic prices with the applicable retail tariff or PPA and add demand charges, demand-response payments, equipment wear and the value of service delays. Workload and deadline data would establish how much flexibility is actually available. These are the main evidence gaps between this simulation and a customer investment decision.
+At $5 per IT MWh-hour, the moderate policy has already crossed its break-even point. The high policy retains a modest surplus, which a $5,000 control cost absorbs in full. This progression explains why a larger electricity saving can still be commercially unattractive. The workload's tolerance for waiting and the cost of implementing the schedule determine how much of the headline benefit reaches the customer.
 
-## 3. Regional and company screens
+A customer assessment would therefore start with workload and deadline data. It would also replace the synthetic prices with the applicable tariff or power purchase agreement and include demand charges, flexibility payments, equipment wear and service-delay costs. Those terms can change both the size of the saving and the preferred schedule. The current model helps identify the relevant sensitivities and break-even values while leaving their customer-specific calibration open.
 
-Illustrative screens of six regions and five companies help organise further research. Their inputs combine subjective assessments and observations from different geographic areas and periods, which limits comparisons. All companies receive a margin-resilience score of four, leaving that dimension with no effect on their relative ranking.
+## The implication for equipment suppliers
 
-Vertiv and Eaton occupy the top two places in **four of six** company-weighting cases. **Two cases have a tie at the second-place boundary.** Equal weights tie Eaton, Delta and Schneider for second; policy-heavy weights tie Delta and Schneider for second. The calculation retains all companies tied at the boundary. Changes to regional inputs can also change the order of priorities.
+For an investor, the next step is to establish how these customer economics affect purchasing decisions. Workload flexibility may support demand for controls or other enabling equipment where the customer retains a worthwhile net benefit. The relevant evidence would be adoption under actual operating constraints, the price of the solution and the supplier's share of the benefit. Translating that demand into earnings then requires order timing, delivery capacity, margins and payment terms.
 
-To develop a company view, I would trace the effect of power constraints through equipment delivery, revenue recognition, pricing, capacity and payment milestones. The relevant contract terms determine whether a grid-connection delay changes a supplier's revenue or cash flow. Earnings forecasts and valuation then establish the investment implications.
+The same discipline applies to grid-connection delays. Equipment can be ordered and delivered at different stages of a project, and revenue recognition depends on the contract. A delayed connection can therefore affect backlog, shipment timing or cash collection through different channels. I would establish those milestones before using regional power constraints to change a supplier forecast. The companion [Vertiv analysis](https://github.com/YuyangJiaoCaelis/vertiv-industrial-technology-research) follows this question through quarterly earnings, customer funding and valuation.
 
-## 4. Sources, method changes and interpretation
+Under the default profile, the available electricity saving is $4.4k-$10.6k over the complete simulation. The break-even delay values show how easily that benefit can be consumed by the work's own economics. I would prioritise customer use cases with enough scheduling freedom to retain a meaningful surplus after delay and control costs. Evidence that customers adopt those solutions on profitable terms would then support a stronger supplier earnings case.
 
-The [synthetic load and price profile](../data/demand_response_inputs.csv) and [policy parameters](model_config.json) contain the simulation inputs. The [source register](../evidence/source_admissibility.csv) classifies background facts and modelling assumptions. PJM/ERCOT records provide context for power constraints; the regional scores remain illustrative.
+## Supporting research and scope
 
-Microsoft's planned FY2025 data-centre spending was approximately **$80bn globally**, with more than half expected in the United States. This provides context for the scale and geography of demand. The scheduling results use the synthetic inputs above. [Microsoft, 3 January 2025](https://blogs.microsoft.com/on-the-issues/2025/01/03/the-golden-opportunity-for-american-ai/).
+The repository also retains illustrative screens of six regions and five companies. Subjective inputs and differing geographic and time coverage limit their use. Vertiv and Eaton occupy the top two places in four of six company-weighting cases, with ties at the second-place boundary in the other two. I use these screens to organise diligence questions; the investment argument in this note rests on the workload and cost analysis. [Screen assumptions and interpretation](../LIMITATIONS_AND_METHODOLOGY.md).
 
-The November revision adds completion of deferred work, tail billing, price triggers and deadline/capacity accounting. It records queue statistics and includes ties in the company screens. The current report uses these revised results. Earlier cost, peak and service-risk estimates remain with the original model in [the archive](../archive/2026-06-10/README.md).
+Public sources provide the industry context. Microsoft's January 2025 announcement, for example, described approximately $80bn of planned FY2025 data-centre investment globally, with more than half in the United States. The simulation uses its own synthetic profile, documented alongside the [source register](../SOURCES.md). [Microsoft announcement](https://blogs.microsoft.com/on-the-issues/2025/01/03/the-golden-opportunity-for-american-ai/).
 
-The [tests](../tests/test_models.py) cover work conservation, tail costs, capacity shortfalls, deadlines, price response, economic costs, ties, row-order invariance and source labels. The repository includes the inputs and [run instructions](../README.md) needed to reproduce the tables with the standard Python library.
+The November revision accounts for deferred-work completion, tail electricity cost, capacity and deadlines. The [tests](../tests/test_models.py) check the work accounting and scheduling behaviour, and the [run instructions](../README.md) reproduce the published tables. Earlier estimates remain with the [original public version](../archive/2026-06-10/README.md).

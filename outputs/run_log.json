@@ -90,5 +90,5 @@
       "baseline_carbon_tonnes": 1348.3183799999997
     }
   ],
-  "empirical_calibration": "synthetic scenario; not measured customer savings"
+  "input_basis": "synthetic workload and price profile"
 }

@@ -26,7 +26,7 @@ Information cutoff: **10 June 2026**. Method revised **27 November 2026**.
 
 The comparison covers **24 hours of arrivals plus a six-hour completion tail**. The figures above measure electricity-bill reductions over the full 30-hour simulation, before delay and control costs. All default cases finish the work within the deadline. The model also records expired, shed and unfinished work when constraints bind.
 
-Illustrative screens of six regions and five companies help organise further research. Vertiv and Eaton occupy the top two places in four of six weighting cases; two cases have a tie at the second-place boundary. The report discusses the subjective inputs and what evidence would be needed to assess companies. The companion [Vertiv project](https://github.com/YuyangJiaoCaelis/vertiv-industrial-technology-research) examines earnings, cash flow and valuation.
+These electricity savings leave a limited allowance for delay: with zero control cost, the break-even values are **$4.79 / $6.13 per IT MWh-hour**. The report follows that economic constraint through to the customer and contract evidence an investor would need. Illustrative regional and company screens remain as supporting research. The companion [Vertiv project](https://github.com/YuyangJiaoCaelis/vertiv-industrial-technology-research) examines earnings, cash flow and valuation.
 
 ## Reproduce the analysis
 
@@ -34,11 +34,9 @@ Python 3.10+; the simulation and tests use only the standard library.
 
 ```bash
 python3 -B src/run_all.py
-python3 -B src/build_report.py
-python3 -B -m unittest discover -s tests -v
 ```
 
-To regenerate the PDF:
+The command also runs the model tests. The report is maintained as a research document; after changing inputs, review its figures and interpretation against the new results. To render it as a PDF:
 
 ```bash
 python3 -m pip install -r requirements.txt
