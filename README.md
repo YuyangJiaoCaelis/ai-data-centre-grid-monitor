@@ -1,10 +1,10 @@
 # Data-centre power constraints and flexibility economics
 
-Industry mechanism and scenario research by **Yuyang Jiao**.
+Industry research by **Yuyang Jiao**.
 
-**Question:** when does shifting data-centre workloads reduce cost after completing the same work, and what limits the economic benefit?
+Shifting data-centre workloads to cheaper hours can reduce the electricity bill. This study tests how much of that benefit remains after the deferred work is completed and delay and control costs are included.
 
-In the synthetic case, moderate and high flexibility lower the full-period electricity bill by **1.9% / 4.6%**, while every policy completes **2,362 IT MWh**. Delay and control costs can erase the advantage. The project makes the trade-off inspectable rather than treating deferred work as avoided energy use.
+In the synthetic case, moderate and high flexibility lower the full-period electricity bill by **1.9% / 4.6%**, while every policy completes **2,362 IT MWh**. The economic benefit depends on how much it costs to make the work wait.
 
 Information cutoff: **10 June 2026**. Method revised **27 November 2026**.
 
@@ -24,9 +24,9 @@ Information cutoff: **10 June 2026**. Method revised **27 November 2026**.
 | Completed IT work | 2,362 MWh | 2,362 MWh |
 | Queue delay | 920.58 IT MWh-hours | 1,730.89 IT MWh-hours |
 
-The comparison includes **24 hours of arrivals plus a six-hour completion tail**. Savings are electricity-only, before assumed delay/control costs; they are not measured customer savings or daily benefits. The model separately records expired, shed and unfinished work. Default cases have none.
+The comparison covers **24 hours of arrivals plus a six-hour completion tail**. The figures above measure electricity-bill reductions over the full 30-hour simulation, before delay and control costs. All default cases finish the work within the deadline. The model also records expired, shed and unfinished work when constraints bind.
 
-Supporting six-region/five-company screens remain illustrative research inputs. Tie-aware company results retain Vertiv/Eaton as an unambiguous top two in four of six weight cases, with boundary ties in two. The screens are not empirical investment rankings. Company earnings and valuation are examined separately in the [Vertiv project](https://github.com/YuyangJiaoCaelis/vertiv-industrial-technology-research).
+Illustrative screens of six regions and five companies help organise further research. Vertiv and Eaton occupy the top two places in four of six weighting cases; two cases have a tie at the second-place boundary. The report discusses the subjective inputs and what evidence would be needed to assess companies. The companion [Vertiv project](https://github.com/YuyangJiaoCaelis/vertiv-industrial-technology-research) examines earnings, cash flow and valuation.
 
 ## Reproduce the analysis
 
@@ -49,4 +49,4 @@ Policy parameters are in `src/demand_response_scenario.py`; the published values
 
 ## Version
 
-The [original public version](archive/2026-06-10/README.md) is preserved. Its old demand-response cost, peak and service-risk figures are superseded by the equal-work model. The current publication contains public-source context and explicit synthetic inputs; it requires no proprietary research extracts, licensed consensus or local-machine files.
+The November revision accounts for the cost of completing deferred work, deadlines and capacity, and replaces the earlier cost, peak and service-risk estimates. The [original public version](archive/2026-06-10/README.md) remains in the archive. All inputs needed to run the current model are included in this repository.
