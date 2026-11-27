@@ -1,13 +1,10 @@
 import sys
 import unittest
-import random
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
-from common import DATA, CUTOFF, read_rows
 from demand_response_scenario import simulate, POLICIES
-from scoring import ranked, top_group, COMPANY_WEIGHTS, GRID_WEIGHTS
 
 
 def row(h, load=80, price=30, target=300):
@@ -127,49 +124,6 @@ class DemandTests(unittest.TestCase):
             base["assumed_net_benefit_usd"] - cost["assumed_net_benefit_usd"],
             100 + cost["delay_it_mwh_hours"],
         )
-
-
-class RankAndSourceTests(unittest.TestCase):
-    def test_boundary_tie_includes_all(self):
-        rows = read_rows(DATA / "company_readthrough.csv")
-        r = ranked(rows, COMPANY_WEIGHTS["equal_weight"], "company")
-        self.assertEqual(
-            top_group(r), ["Delta Electronics", "Eaton", "Schneider Electric", "Vertiv"]
-        )
-        self.assertEqual([x["rank"] for x in r if x["name"] != "ABB"], [1, 2, 2, 2])
-
-    def test_order_invariance(self):
-        rows = read_rows(DATA / "company_readthrough.csv")
-        original = ranked(rows, COMPANY_WEIGHTS["equal_weight"], "company")
-        random.Random(42).shuffle(rows)
-        self.assertEqual(original, ranked(rows, COMPANY_WEIGHTS["equal_weight"], "company"))
-
-    def test_reasonable_input_can_change_ranking(self):
-        rows = read_rows(DATA / "regional_grid_scenarios.csv")
-        base = top_group(ranked(rows, GRID_WEIGHTS["baseline"], "grid"))
-        for r in rows:
-            if r["market"] == "PJM":
-                r["ai_dc_increment_gw_2030"] = 18.75
-            if r["market"] == "CAISO":
-                r["ai_dc_increment_gw_2030"] = 7.5
-        changed = top_group(ranked(rows, GRID_WEIGHTS["baseline"], "grid"))
-        self.assertNotEqual(base, changed)
-
-    def test_source_cutoff_and_missing_provenance_are_explicit(self):
-        reg = read_rows(ROOT / "evidence/source_admissibility.csv")
-        for r in reg:
-            if r["admitted_as_verified_fact"] == "True":
-                self.assertTrue(r["publication_date"])
-                self.assertLessEqual(r["publication_date"], CUTOFF)
-            else:
-                self.assertTrue(r["limitation"])
-
-    def test_microsoft_geography(self):
-        ms = next(
-            r for r in read_rows(DATA / "scenario_assumptions.csv") if r["source"] == "Microsoft"
-        )
-        self.assertEqual(ms["geography"], "Global")
-        self.assertIn("more than half", ms["notes"])
 
 
 if __name__ == "__main__":

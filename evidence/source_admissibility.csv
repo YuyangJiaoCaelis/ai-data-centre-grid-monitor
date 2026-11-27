@@ -1,7 +1,0 @@
-source_id,publication_date,information_cutoff,admitted_as_verified_fact,source_url_or_path,limitation
-MS_2025_01_03,2025-01-03,2026-06-10,True,https://blogs.microsoft.com/on-the-issues/2025/01/03/the-golden-opportunity-for-american-ai/,Global approximately80bn FY2025 planned spending with more than half US; reverified2026-11-27; not a regional model input
-REGIONAL_INPUTS,,2026-06-10,False,data/regional_grid_scenarios.csv,Illustrative illustrative inputs without metric-level dates or common regional definitions; excluded from empirical calibration
-COMPANY_SCORES,,2026-06-10,False,data/company_readthrough.csv,Subjective ordinal assumptions; common margin score4 contains no discriminating profitability data
-DR_PROFILE,,2026-06-10,False,data/demand_response_inputs.csv,Illustrative synthetic24hour profile; no measured market or customer operations data
-DR_CONFIG,,2026-06-10,False,src/demand_response_scenario.py,New methodological assumptions built2026-11-27; fixedPUE and sixhour deadline and160MW capacity and zero direct control/delay costs are scenario choices
-INHERITED_GRID_ANCHORS,,2026-06-10,False,data/grid_validation_checks.csv,Direction evidence retained for traceability; does not validate individual scenario scores

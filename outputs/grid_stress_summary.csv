@@ -1,7 +1,0 @@
-name,score,evidence_class,empirically_calibrated,rank
-ERCOT,71.68985788113696,illustrative_inherited_input,False,1
-PJM,71.60185185185185,illustrative_inherited_input,False,2
-CAISO,58.95119047619048,illustrative_inherited_input,False,3
-NYISO,49.99359318996416,illustrative_inherited_input,False,4
-MISO,36.51581196581197,illustrative_inherited_input,False,5
-SPP,25.12070707070707,illustrative_inherited_input,False,6
