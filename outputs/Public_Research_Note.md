@@ -10,7 +10,7 @@ For equipment suppliers, attractive demand depends on customers retaining enough
 
 ## Completing deferred work changes the comparison
 
-I compare equal completed work across 24 hours of arrivals and a six-hour completion period. Every policy uses 160 MW IT capacity, PUE of 1.22 and a six-hour deadline. Tail prices and grid targets repeat the first six hours. Including that period captures the electricity cost of catching up. [Inputs](../data/demand_response_inputs.csv); [policy assumptions](model_config.json).
+I compare equal completed work across 24 hours of arrivals and a six-hour completion period. Every policy uses 160 MW IT capacity, PUE of 1.22 and a six-hour deadline. Tail prices and grid targets repeat the first six hours. Including that period captures the electricity cost of catching up. [Inputs](../data/demand_response_inputs.csv); [policy assumptions](../METHOD.md#policy-inputs).
 
 Moderate and high flexibility defer work when electricity prices or demand relative to the grid target are high. Processing resumes when prices fall or deadlines approach. Due work takes priority within IT capacity, including when it pushes facility demand above the soft grid target.
 

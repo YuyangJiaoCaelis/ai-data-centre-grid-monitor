@@ -25,14 +25,14 @@ endobj
 5 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/YuyangJiaoCaelis/ai-data-centre-grid-monitor/blob/main/outputs/model_config.json)
+/S /URI /Type /Action /URI (https://github.com/YuyangJiaoCaelis/ai-data-centre-grid-monitor/blob/main/METHOD.md#policy-inputs)
 >> /Border [ 0 0 0 ] /Rect [ 469.8685 453.4898 496.7065 466.0898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 6 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/YuyangJiaoCaelis/ai-data-centre-grid-monitor/blob/main/outputs/model_config.json)
+/S /URI /Type /Action /URI (https://github.com/YuyangJiaoCaelis/ai-data-centre-grid-monitor/blob/main/METHOD.md#policy-inputs)
 >> /Border [ 0 0 0 ] /Rect [ 52 438.8898 110.9365 451.4898 ] /Subtype /Link /Type /Annot
 >>
 endobj
@@ -112,7 +112,7 @@ endobj
 endobj
 17 0 obj
 <<
-/Author (Yuyang Jiao) /CreationDate (D:20261127225545+08'00') /Creator (Research report) /Keywords () /ModDate (D:20261127225545+08'00') /Producer (ReportLab PDF Library - \(opensource\)) 
+/Author (Yuyang Jiao) /CreationDate (D:20261127230925+08'00') /Creator (Research report) /Keywords () /ModDate (D:20261127230925+08'00') /Producer (ReportLab PDF Library - \(opensource\)) 
   /Subject (\(unspecified\)) /Title (Data-centre flexibility: electricity savings and delay costs) /Trapped /False
 >>
 endobj
@@ -143,25 +143,25 @@ xref
 0000000209 00000 n 
 0000000321 00000 n 
 0000000578 00000 n 
-0000000829 00000 n 
-0000001074 00000 n 
-0000001332 00000 n 
-0000001589 00000 n 
-0000001841 00000 n 
-0000002095 00000 n 
-0000002356 00000 n 
-0000002582 00000 n 
-0000002817 00000 n 
-0000003054 00000 n 
-0000003300 00000 n 
-0000003370 00000 n 
-0000003696 00000 n 
-0000003764 00000 n 
-0000006362 00000 n 
+0000000827 00000 n 
+0000001070 00000 n 
+0000001328 00000 n 
+0000001585 00000 n 
+0000001837 00000 n 
+0000002091 00000 n 
+0000002352 00000 n 
+0000002578 00000 n 
+0000002813 00000 n 
+0000003050 00000 n 
+0000003296 00000 n 
+0000003366 00000 n 
+0000003692 00000 n 
+0000003760 00000 n 
+0000006358 00000 n 
 trailer
 <<
 /ID 
-[<f9e21b6c2a1daa65fc2856e4ba200455><f9e21b6c2a1daa65fc2856e4ba200455>]
+[<058c6dd0c43c615cccf73b93dda2528f><058c6dd0c43c615cccf73b93dda2528f>]
 % ReportLab generated PDF document -- digest (opensource)
 
 /Info 17 0 R
@@ -169,5 +169,5 @@ trailer
 /Size 21
 >>
 startxref
-9276
+9272
 %%EOF

@@ -17,4 +17,4 @@ The research identifies the workload, pricing and contract conditions that deter
 
 Companion research: [Vertiv earnings, cash flow and valuation](https://github.com/YuyangJiaoCaelis/vertiv-industrial-technology-research).
 
-The revision uses the June information set. The [original research](archive/2026-06-10/README.md) is retained in the archive.
+The revision uses the June information set. The [original research](https://github.com/YuyangJiaoCaelis/ai-data-centre-grid-monitor/blob/c613a9deb4b963d7e02c0a086dd83a38efd2164f/archive/2026-06-10/README.md) is preserved in repository history.

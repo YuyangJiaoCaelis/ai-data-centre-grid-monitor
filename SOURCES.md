@@ -5,7 +5,7 @@ Information cutoff: **10 June 2026**. Revised **27 November 2026**.
 | Input | Evidence | Use |
 | --- | --- | --- |
 | Hourly load, price, carbon intensity and grid target | [Included profile](data/demand_response_inputs.csv) | Synthetic scenario inputs |
-| Capacity, PUE, deadlines and flexibility policies | [Simulation](src/demand_response_scenario.py), [saved configuration](outputs/model_config.json) | Modelling assumptions |
+| Capacity, PUE, deadlines and flexibility policies | [Simulation](src/demand_response_scenario.py), [policy inputs](METHOD.md#policy-inputs) | Modelling assumptions |
 | Customer delay and control costs | [Cost sensitivity](outputs/customer_cost_sensitivity.csv) | Assumed costs varied to establish break-even conditions |
 | Data-centre investment context | [Microsoft, 3 January 2025](https://blogs.microsoft.com/on-the-issues/2025/01/03/the-golden-opportunity-for-american-ai/) | Approximately $80bn of planned FY2025 spending globally, with more than half in the US; background context |
 
