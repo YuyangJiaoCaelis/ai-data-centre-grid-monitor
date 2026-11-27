@@ -1,4 +1,4 @@
-policy,facility_energy_mwh,electricity_cost_usd,cost_saving_vs_no_dr_usd,peak_facility_load_mw,peak_reduction_vs_no_dr_mw,deferred_it_energy_mwh,qos_penalty_proxy_pct,carbon_tonnes
-No demand response,2881.6,231682.0,0.0,153.7,0.0,0.0,0.0,1348.3
-Moderate flexibility,2689.5,212309.0,19373.0,138.3,15.4,157.5,3.0,1251.7
-High flexibility,2543.3,196088.0,35593.0,123.0,30.7,277.4,8.81,1176.2
+policy,arrival_hours,completion_tail_hours,arrivals_it_mwh,completed_it_mwh,new_deferred_it_mwh,caught_up_it_mwh,expired_it_mwh,shed_it_mwh,terminal_backlog_it_mwh,uncompleted_work_pct,same_completed_work_as_baseline,work_conservation_residual_mwh,baseline_bill_usd,bill_including_catchup_usd,electricity_bill_difference_usd,delay_it_mwh_hours,control_cost_usd,uncompleted_work_cost_usd,delay_cost_usd,assumed_net_benefit_usd,peak_facility_mw,target_violation_hours,max_target_excess_mw,carbon_tonnes_including_catchup,baseline_carbon_tonnes
+Baseline,24,6,2362.0,2362.0,0.0,0.0,0.0,0.0,0,0.0,True,0.0,231681.65999999997,231681.65999999997,0.0,0.0,0.0,0.0,0.0,0.0,153.72,15,53.72,1348.3183799999997,1348.3183799999997
+Moderate,24,6,2362.0,2362.000000000001,174.32622950819672,174.32622950819672,0.0,0.0,0,0.0,True,-9.094947017729282e-13,231681.65999999997,227274.61,4407.049999999988,920.5803278688524,0.0,0.0,0.0,4407.049999999988,151.15800000000002,14,51.158000000000015,1340.7097699999997,1348.3183799999997
+High,24,6,2362.0,2362.0,328.90163934426226,328.90163934426226,0.0,0.0,0,0.0,True,0.0,231681.65999999997,221079.91199999995,10601.748000000021,1730.8852459016393,0.0,0.0,0.0,10601.748000000021,147.376,12,47.376000000000005,1330.54344,1348.3183799999997

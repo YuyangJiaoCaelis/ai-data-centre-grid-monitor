@@ -1,214 +1,166 @@
-from __future__ import annotations
+"""Finite-horizon deferred-work simulation with explicit physical accounting.
 
-import os
-
-from common import DATA_DIR, FIGURE_DIR, OUTPUT_DIR, as_float, ensure_output_dirs, read_csv_rows, write_csv_rows
-
-os.environ.setdefault("MPLCONFIGDIR", str(FIGURE_DIR / ".matplotlib-cache"))
-
-import matplotlib
-
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt
-
+One hourly IT MWh is a unit of fixed-efficiency work. No calibrated workload
+trace, SLA, retail tariff or DR payment is claimed. Grid targets are soft;
+IT capacity is hard. The completion tail is explicit and billed.
+"""
+import math
+from common import DATA, read_rows
 
 POLICIES = {
-    "No demand response": {
-        "max_power_reduction_pct": 0.00,
-        "price_trigger_usd_mwh": 999.0,
-        "qos_penalty_multiplier": 0.0,
-    },
-    "Moderate flexibility": {
-        "max_power_reduction_pct": 0.10,
-        "price_trigger_usd_mwh": 95.0,
-        "qos_penalty_multiplier": 0.45,
-    },
-    "High flexibility": {
-        "max_power_reduction_pct": 0.20,
-        "price_trigger_usd_mwh": 80.0,
-        "qos_penalty_multiplier": 0.75,
-    },
+    'Baseline': {'flexible_share': 0.0, 'price_trigger': 999999.0},
+    'Moderate': {'flexible_share': 0.10, 'price_trigger': 95.0},
+    'High': {'flexible_share': 0.20, 'price_trigger': 80.0},
 }
 
-DISPLAY_POLICY_NAMES = {
-    "No demand response": "Baseline operation",
-    "Moderate flexibility": "Moderate flexibility",
-    "High flexibility": "High flexibility",
+DEFAULTS = {
+    'pue': 1.22,
+    'it_capacity_mw': 160.0,
+    'deadline_hours': 6,
+    'tail_hours': 6,
+    'control_cost_usd': 0.0,
+    'uncompleted_work_value_usd_per_it_mwh': 0.0,
+    'delay_cost_usd_per_it_mwh_hour': 0.0,
 }
 
+def validate_inputs(rows, policy, cfg):
+    if not rows:
+        raise ValueError('Empty hourly profile')
+    if not 0 <= policy['flexible_share'] <= 1:
+        raise ValueError('Flexible share outside [0, 1]')
+    if not math.isfinite(policy['price_trigger']):
+        raise ValueError('Missing/non-finite trigger')
+    if cfg['pue'] < 1 or cfg['it_capacity_mw'] <= 0:
+        raise ValueError('Invalid PUE or IT capacity')
+    if cfg['deadline_hours'] < 1 or cfg['tail_hours'] < 0:
+        raise ValueError('Invalid horizon')
+    if int(cfg['deadline_hours']) != cfg['deadline_hours'] or int(cfg['tail_hours']) != cfg['tail_hours']:
+        raise ValueError('Horizons must be whole hours')
+    for i, row in enumerate(rows):
+        if int(row['hour']) != i:
+            raise ValueError('Hourly profile must be contiguous, starting at zero')
+        for key in ['base_it_load_mw', 'grid_price_usd_mwh', 'grid_target_facility_mw', 'carbon_intensity_kg_mwh']:
+            if not math.isfinite(float(row[key])):
+                raise ValueError(f'Non-finite {key}')
+        if float(row['base_it_load_mw']) < 0 or float(row['grid_target_facility_mw']) < 0:
+            raise ValueError('Negative load/target')
+        if float(row['carbon_intensity_kg_mwh']) < 0:
+            raise ValueError('Negative carbon intensity')
 
-def simulate_policy(policy_name: str, policy: dict[str, float]) -> tuple[list[dict[str, object]], dict[str, object]]:
-    rows = read_csv_rows(DATA_DIR / "demand_response_inputs.csv")
-    pue = 1.22
-    trace: list[dict[str, object]] = []
+def simulate(policy_name, policy=None, rows=None, config=None):
+    rows = read_rows(DATA / 'demand_response_inputs.csv') if rows is None else rows
+    policy = dict(POLICIES[policy_name] if policy is None else policy)
+    cfg = dict(DEFAULTS)
+    cfg.update(config or {})
+    validate_inputs(rows, policy, cfg)
+    pue, capacity = cfg['pue'], cfg['it_capacity_mw']
+    n, tail = len(rows), int(cfg['tail_hours'])
+    queue, trace = [], []
+    arrived = completed = deferred = caught_up = expired = shed = 0.0
+    cost = baseline_cost = carbon = baseline_carbon = delay_work_hours = 0.0
 
-    total_base_cost = 0.0
-    total_actual_cost = 0.0
-    total_base_energy = 0.0
-    total_actual_energy = 0.0
-    total_deferred_it_mwh = 0.0
-    total_carbon_kg = 0.0
-    base_peak_facility_mw = 0.0
-    actual_peak_facility_mw = 0.0
+    for hour in range(n + tail):
+        # Tail prices/targets/carbon reuse beginning-of-day synthetic profile;
+        # tail has zero NEW work. This is a disclosed scenario assumption.
+        r = rows[hour] if hour < n else rows[(hour - n) % n]
+        arrivals = float(r['base_it_load_mw']) if hour < n else 0.0
+        price = float(r['grid_price_usd_mwh'])
+        target = float(r['grid_target_facility_mw'])
+        ci = float(r['carbon_intensity_kg_mwh'])
+        opening = sum(q['remaining'] for q in queue)
+        arrived += arrivals
+        baseline_cost += arrivals * pue * price
+        baseline_carbon += arrivals * pue * ci
+        missed = sum(q['remaining'] for q in queue if q['deadline'] < hour)
+        expired += missed
+        queue = [q for q in queue if q['deadline'] >= hour]
+        spare = capacity
+        due_completed = catchup = delay_hour = 0.0
 
-    for row in rows:
-        hour = int(row["hour"])
-        base_it = as_float(row, "base_it_load_mw")
-        price = as_float(row, "grid_price_usd_mwh")
-        target_facility = as_float(row, "grid_target_facility_mw")
-        carbon_intensity = as_float(row, "carbon_intensity_kg_mwh")
+        # Prior deferred work reaching deadline is served before new arrivals.
+        # A soft grid target may be exceeded, but IT capacity never is.
+        for q in queue:
+            if q['deadline'] == hour:
+                served = min(q['remaining'], spare)
+                q['remaining'] -= served
+                spare -= served
+                due_completed += served
+                delay_hour += served * (hour - q['release'])
 
-        base_facility = base_it * pue
-        reduction_pct = 0.0
-        if price >= policy["price_trigger_usd_mwh"] or base_facility > target_facility:
-            target_reduction = max((base_facility - target_facility) / base_facility, 0.0)
-            reduction_pct = min(max(target_reduction, 0.0), policy["max_power_reduction_pct"])
+        price_response = arrivals * policy['flexible_share'] if price >= policy['price_trigger'] else 0.0
+        target_gap_it = max(arrivals + due_completed - target / pue, 0.0)
+        requested_deferral = min(arrivals * policy['flexible_share'], max(price_response, target_gap_it))
+        immediate_request = arrivals - requested_deferral
+        immediate_completed = min(immediate_request, spare)
+        shed_now = immediate_request - immediate_completed
+        spare -= immediate_completed
+        shed += shed_now
+        deferred += requested_deferral
+        if requested_deferral:
+            queue.append({'release': hour, 'deadline': hour + cfg['deadline_hours'], 'remaining': requested_deferral})
 
-        actual_it = base_it * (1 - reduction_pct)
-        actual_facility = actual_it * pue
-        deferred_it = base_it - actual_it
-
-        base_cost = base_facility * price
-        actual_cost = actual_facility * price
-
-        total_base_cost += base_cost
-        total_actual_cost += actual_cost
-        total_base_energy += base_facility
-        total_actual_energy += actual_facility
-        total_deferred_it_mwh += deferred_it
-        total_carbon_kg += actual_facility * carbon_intensity
-        base_peak_facility_mw = max(base_peak_facility_mw, base_facility)
-        actual_peak_facility_mw = max(actual_peak_facility_mw, actual_facility)
-
-        trace.append(
-            {
-                "policy": policy_name,
-                "hour": hour,
-                "base_facility_mw": round(base_facility, 2),
-                "actual_facility_mw": round(actual_facility, 2),
-                "grid_target_facility_mw": round(target_facility, 2),
-                "price_usd_mwh": round(price, 2),
-                "reduction_pct": round(reduction_pct * 100, 2),
-                "deferred_it_mwh": round(deferred_it, 2),
-            }
-        )
-
-    qos_penalty_pct = total_deferred_it_mwh / sum(as_float(row, "base_it_load_mw") for row in rows) * 100
-    qos_penalty_pct *= policy["qos_penalty_multiplier"]
-
+        # Only previously deferred work is eligible for discretionary catch-up.
+        # Below trigger, fill spare capacity up to the soft grid target.
+        if price < policy['price_trigger']:
+            catchup_room = max(min(spare, target / pue - due_completed - immediate_completed), 0.0)
+            for q in queue:
+                if q['release'] < hour and q['remaining'] > 0:
+                    served = min(q['remaining'], catchup_room)
+                    q['remaining'] -= served
+                    catchup_room -= served
+                    spare -= served
+                    catchup += served
+                    delay_hour += served * (hour - q['release'])
+        expired_at_close = sum(q['remaining'] for q in queue if q['deadline'] <= hour)
+        expired += expired_at_close
+        missed += expired_at_close
+        queue = [q for q in queue if q['remaining'] > 1e-10 and q['deadline'] > hour]
+        done = immediate_completed + due_completed + catchup
+        backlog = sum(q['remaining'] for q in queue)
+        completed += done
+        caught_up += due_completed + catchup
+        delay_work_hours += delay_hour
+        facility = done * pue
+        cost += facility * price
+        carbon += facility * ci
+        residual = arrived - completed - expired - shed - backlog
+        trace.append({
+            'policy': policy_name, 'hour': hour, 'completion_tail': hour >= n,
+            'arrivals_it_mwh': arrivals, 'opening_backlog_it_mwh': opening,
+            'new_deferred_it_mwh': requested_deferral,
+            'immediate_completed_it_mwh': immediate_completed,
+            'deadline_completed_it_mwh': due_completed,
+            'opportunistic_catchup_it_mwh': catchup,
+            'completed_it_mwh': done, 'expired_it_mwh': missed, 'shed_it_mwh': shed_now,
+            'ending_backlog_it_mwh': backlog, 'facility_mw': facility,
+            'price_usd_mwh': price, 'grid_target_facility_mw': target,
+            'target_excess_mw': max(facility - target, 0.0),
+            'electricity_cost_usd': facility * price,
+            'work_conservation_residual_mwh': residual,
+        })
+    terminal = sum(q['remaining'] for q in queue)
+    uncompleted = expired + shed + terminal
+    comparable = uncompleted <= 1e-8
+    work_cost = uncompleted * cfg['uncompleted_work_value_usd_per_it_mwh']
+    delay_cost = delay_work_hours * cfg['delay_cost_usd_per_it_mwh_hour']
+    net_saving = baseline_cost - cost - cfg['control_cost_usd'] - work_cost - delay_cost
     summary = {
-        "policy": policy_name,
-        "facility_energy_mwh": round(total_actual_energy, 1),
-        "electricity_cost_usd": round(total_actual_cost, 0),
-        "cost_saving_vs_no_dr_usd": round(total_base_cost - total_actual_cost, 0),
-        "peak_facility_load_mw": round(actual_peak_facility_mw, 1),
-        "peak_reduction_vs_no_dr_mw": round(base_peak_facility_mw - actual_peak_facility_mw, 1),
-        "deferred_it_energy_mwh": round(total_deferred_it_mwh, 1),
-        "qos_penalty_proxy_pct": round(qos_penalty_pct, 2),
-        "carbon_tonnes": round(total_carbon_kg / 1000, 1),
+        'policy': policy_name, 'arrival_hours': n, 'completion_tail_hours': tail,
+        'arrivals_it_mwh': arrived, 'completed_it_mwh': completed,
+        'new_deferred_it_mwh': deferred, 'caught_up_it_mwh': caught_up,
+        'expired_it_mwh': expired, 'shed_it_mwh': shed, 'terminal_backlog_it_mwh': terminal,
+        'uncompleted_work_pct': uncompleted / arrived * 100 if arrived else 0.0,
+        'same_completed_work_as_baseline': comparable,
+        'work_conservation_residual_mwh': arrived - completed - expired - shed - terminal,
+        'baseline_bill_usd': baseline_cost, 'bill_including_catchup_usd': cost,
+        'electricity_bill_difference_usd': baseline_cost - cost,
+        'delay_it_mwh_hours': delay_work_hours,
+        'control_cost_usd': cfg['control_cost_usd'], 'uncompleted_work_cost_usd': work_cost,
+        'delay_cost_usd': delay_cost, 'assumed_net_benefit_usd': net_saving,
+        'peak_facility_mw': max(t['facility_mw'] for t in trace),
+        'target_violation_hours': sum(t['target_excess_mw'] > 1e-8 for t in trace),
+        'max_target_excess_mw': max(t['target_excess_mw'] for t in trace),
+        'carbon_tonnes_including_catchup': carbon / 1000,
+        'baseline_carbon_tonnes': baseline_carbon / 1000,
     }
     return trace, summary
-
-
-def run_simulation() -> tuple[list[dict[str, object]], list[dict[str, object]]]:
-    traces: list[dict[str, object]] = []
-    summaries: list[dict[str, object]] = []
-    for policy_name, policy in POLICIES.items():
-        trace, summary = simulate_policy(policy_name, policy)
-        traces.extend(trace)
-        summaries.append(summary)
-    return traces, summaries
-
-
-def plot_power_trace(traces: list[dict[str, object]]) -> None:
-    fig, ax = plt.subplots(figsize=(10, 5))
-    for policy_name in POLICIES:
-        policy_trace = [row for row in traces if row["policy"] == policy_name]
-        hours = [int(row["hour"]) for row in policy_trace]
-        actual = [float(row["actual_facility_mw"]) for row in policy_trace]
-        ax.plot(hours, actual, marker="o", linewidth=2, label=DISPLAY_POLICY_NAMES[policy_name])
-
-    target = [float(row["grid_target_facility_mw"]) for row in traces if row["policy"] == "No demand response"]
-    hours = [int(row["hour"]) for row in traces if row["policy"] == "No demand response"]
-    ax.plot(hours, target, linestyle="--", color="#8a8a8a", label="Grid target")
-
-    ax.set_title("Simplified AI Data-Centre Demand-Response Scenario")
-    ax.set_xlabel("Hour")
-    ax.set_ylabel("Facility load, MW")
-    ax.grid(alpha=0.25)
-    ax.legend()
-    fig.tight_layout()
-    fig.savefig(FIGURE_DIR / "demand_response_power_trace.png", dpi=200)
-    plt.close(fig)
-
-
-def plot_tradeoff(summaries: list[dict[str, object]]) -> None:
-    labels = [DISPLAY_POLICY_NAMES[str(row["policy"])] for row in summaries]
-    cost_savings = [float(row["cost_saving_vs_no_dr_usd"]) / 1000 for row in summaries]
-    qos = [float(row["qos_penalty_proxy_pct"]) for row in summaries]
-
-    fig, ax1 = plt.subplots(figsize=(9, 5))
-    x = range(len(labels))
-    ax1.bar(x, cost_savings, color="#3e7c59", width=0.42, label="Cost saving, $k")
-    ax1.set_ylabel("Cost saving vs baseline, $k/day")
-    ax1.set_xticks(list(x))
-    ax1.set_xticklabels(labels, rotation=10, ha="right")
-    ax1.grid(axis="y", alpha=0.25)
-
-    ax2 = ax1.twinx()
-    ax2.plot(list(x), qos, color="#b35c44", marker="o", linewidth=2, label="Service-risk indicator")
-    ax2.set_ylabel("Service-risk indicator, %")
-
-    ax1.set_title("Demand-Response Trade-Off: Cost vs Service Risk")
-    fig.tight_layout()
-    fig.savefig(FIGURE_DIR / "demand_response_tradeoff.png", dpi=200)
-    plt.close(fig)
-
-
-def run() -> dict[str, object]:
-    ensure_output_dirs()
-    traces, summaries = run_simulation()
-
-    write_csv_rows(
-        OUTPUT_DIR / "demand_response_trace.csv",
-        traces,
-        [
-            "policy",
-            "hour",
-            "base_facility_mw",
-            "actual_facility_mw",
-            "grid_target_facility_mw",
-            "price_usd_mwh",
-            "reduction_pct",
-            "deferred_it_mwh",
-        ],
-    )
-    write_csv_rows(
-        OUTPUT_DIR / "demand_response_summary.csv",
-        summaries,
-        [
-            "policy",
-            "facility_energy_mwh",
-            "electricity_cost_usd",
-            "cost_saving_vs_no_dr_usd",
-            "peak_facility_load_mw",
-            "peak_reduction_vs_no_dr_mw",
-            "deferred_it_energy_mwh",
-            "qos_penalty_proxy_pct",
-            "carbon_tonnes",
-        ],
-    )
-
-    plot_power_trace(traces)
-    plot_tradeoff(summaries)
-
-    return {
-        "summaries": summaries,
-        "traces": traces,
-    }
-
-
-if __name__ == "__main__":
-    result = run()
-    for summary in result["summaries"]:
-        print(summary)

@@ -1,63 +1,52 @@
-# AI Data-Centre Grid Constraint & Industrial Technology Monitor
+# Data-centre power constraints and flexibility economics
 
-This repository contains a reproducible Python scenario screen for analysing how AI data-centre power demand can translate into regional grid constraints, demand-response trade-offs and Industrial Technology company read-throughs.
+Industry mechanism and scenario research by **Yuyang Jiao**.
 
-The project is designed as a public-source research exercise. It uses official energy/grid evidence, public company disclosures and transparent scenario inputs. It does not use proprietary research extracts, licensed consensus, live ISO feeds or non-public company information.
+**Question:** when does shifting data-centre workloads reduce cost after completing the same work, and what limits the economic benefit?
 
-## Research Question
+In the synthetic case, moderate and high flexibility lower the full-period electricity bill by **1.9% / 4.6%**, while every policy completes **2,362 IT MWh**. Delay and control costs can erase the advantage. The project makes the trade-off inspectable rather than treating deferred work as avoided energy use.
 
-When AI data-centre power demand becomes a physical deployment constraint, which regions and Industrial Technology suppliers deserve deeper follow-up research?
+Information cutoff: **10 June 2026**. Method revised **27 November 2026**.
 
-## What The Toolkit Builds
+## Read the research
 
-1. **Regional grid screen**  
-   Scores six illustrative power-market regions using data-centre load pressure, reserve pressure, power-price pressure and interconnection timelines.
+- **[Research report](outputs/Public_Research_Note.md)** - equal-work comparison, energy economics and implications for industry research.
+- **[Download the PDF](outputs/Data_Centre_Flexibility_Research_Note.pdf)**.
+- [Simulation results](outputs/demand_response_summary.csv), [hourly accounting](outputs/demand_response_trace.csv) and [delay/control-cost sensitivity](outputs/customer_cost_sensitivity.csv).
+- [Sources](SOURCES.md) and [method](LIMITATIONS_AND_METHODOLOGY.md).
 
-2. **Company read-through screen**  
-   Scores selected Industrial Technology companies using AI data-centre exposure, backlog/order evidence, margin resilience and policy/sustainability fit.
+## Findings
 
-3. **Demand-response scenario**  
-   Simulates a synthetic 24-hour AI data-centre profile across baseline, moderate flexibility and high-flexibility cases.
+| Result | Moderate flexibility | High flexibility |
+| --- | --- | --- |
+| Electricity-bill reduction, full simulation | $4,407.05 (1.9%) | $10,601.75 (4.6%) |
+| Peak facility-demand reduction | 2.562 MW | 6.344 MW |
+| Completed IT work | 2,362 MWh | 2,362 MWh |
+| Queue delay | 920.58 IT MWh-hours | 1,730.89 IT MWh-hours |
 
-## Current Outputs
+The comparison includes **24 hours of arrivals plus a six-hour completion tail**. Savings are electricity-only, before assumed delay/control costs; they are not measured customer savings or daily benefits. The model separately records expired, shed and unfinished work. Default cases have none.
 
-- `outputs/grid_stress_summary.csv`
-- `outputs/company_readthrough_scores.csv`
-- `outputs/demand_response_summary.csv`
-- `outputs/demand_response_trace.csv`
-- `outputs/robustness_checks.csv`
-- `outputs/Public_Research_Note.md`
-- `figures/grid_stress_by_region.png`
-- `figures/company_readthrough_scores.png`
-- `figures/demand_response_power_trace.png`
-- `figures/demand_response_tradeoff.png`
+Supporting six-region/five-company screens remain illustrative research inputs. Tie-aware company results retain Vertiv/Eaton as an unambiguous top two in four of six weight cases, with boundary ties in two. The screens are not empirical investment rankings. Company earnings and valuation are examined separately in the [Vertiv project](https://github.com/YuyangJiaoCaelis/vertiv-industrial-technology-research).
 
-## Headline Results
+## Reproduce the analysis
 
-- Texas/ERCOT and Northern Virginia/PJM screen as the highest-priority regional validation set under the current assumptions.
-- Vertiv and Eaton screen as the highest public-company read-throughs under the current scoring framework.
-- The 24-hour demand-response scenario shows a 15.4 MW peak-load reduction under moderate flexibility and 30.7 MW under high flexibility, with higher service-risk indicators as flexibility increases.
+Python 3.10+; the simulation and tests use only the standard library.
 
-## How To Run
+```bash
+python3 -B src/run_all.py
+python3 -B src/build_report.py
+python3 -B -m unittest discover -s tests -v
+```
 
-Install dependencies:
+To regenerate the PDF:
 
 ```bash
 python3 -m pip install -r requirements.txt
+python3 src/render_report.py outputs/Public_Research_Note.md outputs/Data_Centre_Flexibility_Research_Note.pdf
 ```
 
-Generate outputs:
+Policy parameters are in `src/demand_response_scenario.py`; the published values are also recorded in `outputs/model_config.json`. Tests cover work conservation, price response, catch-up cost, deadlines, capacity, cost assumptions and ranking ties.
 
-```bash
-python3 src/run_all.py
-```
+## Version
 
-Validate outputs:
-
-```bash
-python3 src/validate_outputs.py
-```
-
-## Scope Boundary
-
-This project is a scenario screen and research-prioritisation tool. It is not a live grid forecast, stock recommendation, valuation model or investment advice. Formal investment work would require live ISO data, historical backtesting, licensed consensus, segment-level company modelling and compliance review.
+The [original public version](archive/2026-06-10/README.md) is preserved. Its old demand-response cost, peak and service-risk figures are superseded by the equal-work model. The current publication contains public-source context and explicit synthetic inputs; it requires no proprietary research extracts, licensed consensus or local-machine files.

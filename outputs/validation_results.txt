@@ -1,0 +1,22 @@
+test_capacity_shortfall_visible_and_conserved (test_models.DemandTests.test_capacity_shortfall_visible_and_conserved) ... ok
+test_cost_sensitivity_is_economic (test_models.DemandTests.test_cost_sensitivity_is_economic) ... ok
+test_deadline_violations_not_hidden_as_service_proxy (test_models.DemandTests.test_deadline_violations_not_hidden_as_service_proxy) ... ok
+test_default_completion_and_catchup (test_models.DemandTests.test_default_completion_and_catchup) ... ok
+test_default_price_extremes_no_longer_inert (test_models.DemandTests.test_default_price_extremes_no_longer_inert) ... ok
+test_equal_work_energy_conserved_fixed_pue (test_models.DemandTests.test_equal_work_energy_conserved_fixed_pue) ... ok
+test_hourly_work_conservation (test_models.DemandTests.test_hourly_work_conservation) ... ok
+test_incomplete_horizon_visible (test_models.DemandTests.test_incomplete_horizon_visible) ... ok
+test_missing_negative_or_gapped_data_rejected (test_models.DemandTests.test_missing_negative_or_gapped_data_rejected) ... ok
+test_price_changes_decision_when_target_slack (test_models.DemandTests.test_price_changes_decision_when_target_slack) ... ok
+test_tail_is_billed (test_models.DemandTests.test_tail_is_billed) ... ok
+test_zero_flex_equal_baseline_bill_and_work (test_models.DemandTests.test_zero_flex_equal_baseline_bill_and_work) ... ok
+test_boundary_tie_includes_all (test_models.RankAndSourceTests.test_boundary_tie_includes_all) ... ok
+test_microsoft_geography (test_models.RankAndSourceTests.test_microsoft_geography) ... ok
+test_order_invariance (test_models.RankAndSourceTests.test_order_invariance) ... ok
+test_reasonable_input_can_change_ranking (test_models.RankAndSourceTests.test_reasonable_input_can_change_ranking) ... ok
+test_source_cutoff_and_missing_provenance_are_explicit (test_models.RankAndSourceTests.test_source_cutoff_and_missing_provenance_are_explicit) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.004s
+
+OK

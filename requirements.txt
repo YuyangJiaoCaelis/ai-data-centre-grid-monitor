@@ -1,7 +1,2 @@
-matplotlib
-python-docx
-
-# Optional future integrations:
-# gridstatus
-# pandas
-# streamlit
+# Numerical models and tests use the Python standard library. Optional PDF rendering:
+reportlab>=4.0

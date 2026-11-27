@@ -1,14 +1,4 @@
 __pycache__/
 *.pyc
-figures/.matplotlib-cache/
+.venv/
 .DS_Store
-
-# Application-preparation and review artifacts
-reviews/
-*review*.md
-*prompt*.md
-claude_*.md
-codex_*.md
-
-# Editable document exports are kept locally; publish the PDF/Markdown outputs instead.
-outputs/*.docx

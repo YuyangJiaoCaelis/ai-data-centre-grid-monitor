@@ -1,0 +1,7 @@
+matplotlib
+python-docx
+
+# Optional future integrations:
+# gridstatus
+# pandas
+# streamlit

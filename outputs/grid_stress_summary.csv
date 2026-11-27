@@ -1,7 +1,7 @@
-region,market,base_peak_load_gw,ai_dc_increment_gw_2030,load_growth_pct,reserve_margin_pct,avg_wholesale_price_usd_mwh,interconnection_years,grid_stress_score_0_100,source_note
-Texas / ERCOT,ERCOT,86.0,14.0,16.3,10.0,58.0,3.2,71.7,Illustrative proxy for fast load growth and price volatility.
-Northern Virginia / PJM,PJM,150.0,25.0,16.7,13.0,52.0,4.5,71.6,Illustrative proxy using public energy and grid evidence: high data-centre concentration and interconnection pressure.
-California / CAISO,CAISO,49.0,6.0,12.2,15.0,62.0,4.0,59.0,Illustrative proxy for constrained power market and clean-power policy exposure.
-New York / NYISO,NYISO,31.0,3.0,9.7,17.0,55.0,4.2,50.0,Illustrative proxy for dense urban load and permitting/interconnection complexity.
-Midcontinent / MISO,MISO,130.0,8.0,6.2,18.0,44.0,3.5,36.5,Illustrative proxy for broader industrial load and grid expansion needs.
-Southwest Power Pool,SPP,55.0,2.0,3.6,25.0,36.0,2.5,25.1,Illustrative lower-stress comparator.
+name,score,evidence_class,empirically_calibrated,rank
+ERCOT,71.68985788113696,illustrative_inherited_input,False,1
+PJM,71.60185185185185,illustrative_inherited_input,False,2
+CAISO,58.95119047619048,illustrative_inherited_input,False,3
+NYISO,49.99359318996416,illustrative_inherited_input,False,4
+MISO,36.51581196581197,illustrative_inherited_input,False,5
+SPP,25.12070707070707,illustrative_inherited_input,False,6

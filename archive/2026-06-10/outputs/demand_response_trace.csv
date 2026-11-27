@@ -1,0 +1,73 @@
+policy,hour,base_facility_mw,actual_facility_mw,grid_target_facility_mw,price_usd_mwh,reduction_pct,deferred_it_mwh
+No demand response,0,95.16,95.16,108.0,34.0,0.0,0.0
+No demand response,1,91.5,91.5,108.0,32.0,0.0,0.0
+No demand response,2,89.06,89.06,108.0,31.0,0.0,0.0
+No demand response,3,87.84,87.84,108.0,30.0,0.0,0.0
+No demand response,4,90.28,90.28,108.0,33.0,0.0,0.0
+No demand response,5,95.16,95.16,108.0,38.0,0.0,0.0
+No demand response,6,103.7,103.7,108.0,48.0,0.0,0.0
+No demand response,7,112.24,112.24,108.0,58.0,0.0,0.0
+No demand response,8,119.56,119.56,108.0,66.0,0.0,0.0
+No demand response,9,124.44,124.44,108.0,72.0,0.0,0.0
+No demand response,10,128.1,128.1,108.0,76.0,0.0,0.0
+No demand response,11,131.76,131.76,108.0,84.0,0.0,0.0
+No demand response,12,136.64,136.64,108.0,92.0,0.0,0.0
+No demand response,13,141.52,141.52,106.0,105.0,0.0,0.0
+No demand response,14,146.4,146.4,104.0,118.0,0.0,0.0
+No demand response,15,151.28,151.28,102.0,132.0,0.0,0.0
+No demand response,16,153.72,153.72,100.0,145.0,0.0,0.0
+No demand response,17,151.28,151.28,100.0,138.0,0.0,0.0
+No demand response,18,143.96,143.96,102.0,120.0,0.0,0.0
+No demand response,19,136.64,136.64,104.0,98.0,0.0,0.0
+No demand response,20,126.88,126.88,106.0,78.0,0.0,0.0
+No demand response,21,117.12,117.12,108.0,60.0,0.0,0.0
+No demand response,22,107.36,107.36,108.0,48.0,0.0,0.0
+No demand response,23,100.04,100.04,108.0,38.0,0.0,0.0
+Moderate flexibility,0,95.16,95.16,108.0,34.0,0.0,0.0
+Moderate flexibility,1,91.5,91.5,108.0,32.0,0.0,0.0
+Moderate flexibility,2,89.06,89.06,108.0,31.0,0.0,0.0
+Moderate flexibility,3,87.84,87.84,108.0,30.0,0.0,0.0
+Moderate flexibility,4,90.28,90.28,108.0,33.0,0.0,0.0
+Moderate flexibility,5,95.16,95.16,108.0,38.0,0.0,0.0
+Moderate flexibility,6,103.7,103.7,108.0,48.0,0.0,0.0
+Moderate flexibility,7,112.24,108.0,108.0,58.0,3.78,3.48
+Moderate flexibility,8,119.56,108.0,108.0,66.0,9.67,9.48
+Moderate flexibility,9,124.44,112.0,108.0,72.0,10.0,10.2
+Moderate flexibility,10,128.1,115.29,108.0,76.0,10.0,10.5
+Moderate flexibility,11,131.76,118.58,108.0,84.0,10.0,10.8
+Moderate flexibility,12,136.64,122.98,108.0,92.0,10.0,11.2
+Moderate flexibility,13,141.52,127.37,106.0,105.0,10.0,11.6
+Moderate flexibility,14,146.4,131.76,104.0,118.0,10.0,12.0
+Moderate flexibility,15,151.28,136.15,102.0,132.0,10.0,12.4
+Moderate flexibility,16,153.72,138.35,100.0,145.0,10.0,12.6
+Moderate flexibility,17,151.28,136.15,100.0,138.0,10.0,12.4
+Moderate flexibility,18,143.96,129.56,102.0,120.0,10.0,11.8
+Moderate flexibility,19,136.64,122.98,104.0,98.0,10.0,11.2
+Moderate flexibility,20,126.88,114.19,106.0,78.0,10.0,10.4
+Moderate flexibility,21,117.12,108.0,108.0,60.0,7.79,7.48
+Moderate flexibility,22,107.36,107.36,108.0,48.0,0.0,0.0
+Moderate flexibility,23,100.04,100.04,108.0,38.0,0.0,0.0
+High flexibility,0,95.16,95.16,108.0,34.0,0.0,0.0
+High flexibility,1,91.5,91.5,108.0,32.0,0.0,0.0
+High flexibility,2,89.06,89.06,108.0,31.0,0.0,0.0
+High flexibility,3,87.84,87.84,108.0,30.0,0.0,0.0
+High flexibility,4,90.28,90.28,108.0,33.0,0.0,0.0
+High flexibility,5,95.16,95.16,108.0,38.0,0.0,0.0
+High flexibility,6,103.7,103.7,108.0,48.0,0.0,0.0
+High flexibility,7,112.24,108.0,108.0,58.0,3.78,3.48
+High flexibility,8,119.56,108.0,108.0,66.0,9.67,9.48
+High flexibility,9,124.44,108.0,108.0,72.0,13.21,13.48
+High flexibility,10,128.1,108.0,108.0,76.0,15.69,16.48
+High flexibility,11,131.76,108.0,108.0,84.0,18.03,19.48
+High flexibility,12,136.64,109.31,108.0,92.0,20.0,22.4
+High flexibility,13,141.52,113.22,106.0,105.0,20.0,23.2
+High flexibility,14,146.4,117.12,104.0,118.0,20.0,24.0
+High flexibility,15,151.28,121.02,102.0,132.0,20.0,24.8
+High flexibility,16,153.72,122.98,100.0,145.0,20.0,25.2
+High flexibility,17,151.28,121.02,100.0,138.0,20.0,24.8
+High flexibility,18,143.96,115.17,102.0,120.0,20.0,23.6
+High flexibility,19,136.64,109.31,104.0,98.0,20.0,22.4
+High flexibility,20,126.88,106.0,106.0,78.0,16.46,17.11
+High flexibility,21,117.12,108.0,108.0,60.0,7.79,7.48
+High flexibility,22,107.36,107.36,108.0,48.0,0.0,0.0
+High flexibility,23,100.04,100.04,108.0,38.0,0.0,0.0

@@ -1,0 +1,27 @@
+{
+  "information_cutoff": "2026-06-10",
+  "method_rebuild_date": "2026-11-27",
+  "policies": {
+    "Baseline": {
+      "flexible_share": 0.0,
+      "price_trigger": 999999.0
+    },
+    "Moderate": {
+      "flexible_share": 0.1,
+      "price_trigger": 95.0
+    },
+    "High": {
+      "flexible_share": 0.2,
+      "price_trigger": 80.0
+    }
+  },
+  "config": {
+    "pue": 1.22,
+    "it_capacity_mw": 160.0,
+    "deadline_hours": 6,
+    "tail_hours": 6,
+    "control_cost_usd": 0.0,
+    "uncompleted_work_value_usd_per_it_mwh": 0.0,
+    "delay_cost_usd_per_it_mwh_hour": 0.0
+  }
+}

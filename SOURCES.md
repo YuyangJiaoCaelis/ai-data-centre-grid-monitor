@@ -1,62 +1,15 @@
-# Sources And Evidence Provenance
+# Sources and input classification
 
-This public version uses official public sources, company disclosures and transparent scenario inputs.
+Information cutoff: **10 June 2026**. Method revision: **27 November 2026**.
 
-## Official Energy And Grid Sources
+| Input | Source | Use |
+| --- | --- | --- |
+| Hourly load, price, carbon intensity and grid target | [Synthetic profile](data/demand_response_inputs.csv) | Scenario inputs, not observations of a customer or power market |
+| Capacity, PUE, deadlines and flexibility policies | [Simulation code](src/demand_response_scenario.py), [saved config](outputs/model_config.json) | Explicit modelling assumptions |
+| Regional and company scores | [Regions](data/regional_grid_scenarios.csv), [companies](data/company_readthrough.csv) | Illustrative inputs; not a calibrated empirical ranking |
+| PJM/ERCOT background anchors | [Retained source records](data/grid_validation_checks.csv) | Directional context, not calibration of regional scores |
+| Microsoft FY2025 spending geography | [3 January 2025 company post](https://blogs.microsoft.com/on-the-issues/2025/01/03/the-golden-opportunity-for-american-ai/), [input record](data/scenario_assumptions.csv) | Approximately $80bn worldwide, more than half in the US; background only |
 
-1. **International Energy Agency, Energy and AI / Key Questions on Energy and AI**
-   - URL: https://www.iea.org/reports/key-questions-on-energy-and-ai/executive-summary
-   - Used for global data-centre electricity demand context.
+[Source admissibility](evidence/source_admissibility.csv) records which items are verified facts and which are synthetic or uncalibrated inputs. The public package excludes proprietary research extracts and unverified consensus snapshots; neither is needed to run the revised model.
 
-2. **US Department of Energy / Lawrence Berkeley National Laboratory, 2024 United States Data Center Energy Usage Report**
-   - Public summary URL: https://www.energy.gov/articles/doe-releases-new-report-evaluating-increase-electricity-demand-data-centers
-   - Used for US data-centre electricity usage and forecast range context.
-
-3. **US Energy Information Administration, data-centre demand commentary**
-   - URL: https://www.eia.gov/todayinenergy/detail.php?id=67344
-   - Used for public framing of data-centre electricity demand and US load growth.
-
-4. **PJM, 2025 Long-Term Load Forecast Report**
-   - URL: https://www.pjm.com/-/media/DotCom/library/reports-notices/load-forecast/2025-load-report.pdf
-   - Used for PJM load-growth and data-centre adjustment context.
-
-5. **PJM, 2027/2028 Base Residual Auction Reserve Target Shortfall Report**
-   - URL: https://www.pjm.com/-/media/DotCom/committees-groups/committees/mrc/2026/20260219/20260219-item-05---2027-2028-base-residual-auction-reserve-target-shortfall-report.pdf
-   - Used for PJM data-centre energy-use and peak-demand context.
-
-6. **ERCOT, Capacity, Demand and Reserves Report**
-   - URL: https://www.ercot.com/files/docs/2025/02/13/CapacityDemandandReservesReport_December2024_initial-version.pdf
-   - Used for ERCOT reserve-margin and load-growth context.
-
-## Company Sources
-
-1. **Vertiv 2025 Annual Report / FY2025 materials**
-   - URL: https://s205.q4cdn.com/554782763/files/doc_financials/2025/ar/Vertiv-2025-Annual-Report.pdf
-   - Used for backlog and power/thermal exposure.
-
-2. **Vertiv Q1 2026 earnings release**
-   - URL: https://investors.vertiv.com/news/news-details/2026/Vertiv-Reports-Strong-First-Quarter-with-Diluted-EPS-Growth-of-136-Adjusted-Diluted-EPS-Growth-of-83-Raises-Full-Year-Guidance/default.aspx
-   - Used for recent company guidance context.
-
-3. **Eaton 2025 Annual Report / FY2025 materials**
-   - URL: https://www.eaton.com/content/dam/eaton/company/investor-relations/annual-report/eaton-2025-annual-report.pdf
-   - Used for Electrical Americas backlog and data-centre exposure context.
-
-4. **Eaton Q1 2026 earnings release**
-   - URL: https://www.eaton.com/us/en-us/company/news-insights/news-releases/2026/eaton-reports-record-first-quarter-2026-results.html
-   - Used for recent segment growth and guidance context.
-
-5. **Delta Electronics public investor and product materials**
-   - URL: https://www.deltaww.com/en-US/investors/chairman-statement
-   - URL: https://www.deltapowersolutions.com/en/mcis/news-2025-delta-presents-comprehensive-solutions-for-ai-data-center-with-cdc-and-hvdc-power-at-computex.php
-   - Used for APAC power-electronics and AI data-centre solution context.
-
-## Scenario Inputs
-
-The following files are original scenario inputs created for this project:
-
-- `data/regional_grid_scenarios.csv`
-- `data/company_readthrough.csv`
-- `data/demand_response_inputs.csv`
-
-They are designed to structure research questions. They should be interpreted as scenario screens, not measured market forecasts.
+[Original source notes](archive/2026-06-10/SOURCES.md) remain with the original public version. Use the current classifications and report when interpreting the revised outputs.
